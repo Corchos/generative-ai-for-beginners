@@ -1,0 +1,44 @@
+# ---------------------------------------------------------------------------
+# Reglas de priorización y triaje. Copiá a config/rules.yaml y ajustá.
+#
+# Estas reglas le dan PISTAS al modelo (no son filtros rígidos): el agente las
+# combina con su criterio para decidir importancia y si puede responder solo.
+# ---------------------------------------------------------------------------
+
+# Remitentes/dominios que casi siempre son importantes (suben la prioridad).
+vip_senders:
+  - jefe@thetasoft.cl
+  - "@meridiano.com"          # un dominio entero
+  - contador@estudio.com
+
+# Palabras o frases que suelen marcar urgencia o algo accionable.
+priority_keywords:
+  - urgente
+  - vence
+  - factura
+  - contrato
+  - reunión
+  - propuesta
+  - deadline
+  - firma
+
+# Categorías que el agente PUEDE resolver con un borrador casi automático.
+# (Igual quedan como borrador hasta que subas el nivel de autonomía.)
+auto_handleable_categories:
+  - confirmacion_reunion       # "¿te queda bien el martes?" -> confirmar
+  - acuse_recibo               # "recibido, lo reviso y te aviso"
+  - agradecimiento
+  - pregunta_simple            # respuesta corta de info que ya conocés
+
+# Cosas que casi nunca requieren tu atención: el agente las marca como ruido.
+mute:
+  senders:
+    - noreply@
+    - newsletter@
+  subjects_contain:
+    - "newsletter"
+    - "promoción"
+    - "unsubscribe"
+
+# Cuántos correos NO leídos mirar por cuenta en cada pasada (tope de seguridad).
+max_unread_per_account: 40

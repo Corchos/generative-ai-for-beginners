@@ -1,0 +1,51 @@
+# ---------------------------------------------------------------------------
+# Tu perfil: quién sos, cómo escribís y cómo querés que suene el agente.
+# Copiá a config/profile.yaml y ajustá. Esto es lo que más afina las respuestas.
+# ---------------------------------------------------------------------------
+
+display_name: "Agustín"
+timezone: "America/Argentina/Buenos_Aires"
+
+# Horario en el que tiene sentido proponer reuniones / esperar respuestas.
+working_hours:
+  start: "09:00"
+  end: "18:00"
+  workdays: [mon, tue, wed, thu, fri]
+
+# Guía de voz: cómo redactás. Sé concreto, el modelo lo imita.
+voice: |
+  Escribo en español rioplatense, cordial pero directo. Voseo.
+  Frases cortas, sin vueltas. Saludo simple ("Hola {nombre},") y cierro
+  con "Saludos" o "Abrazo" según la confianza. No uso emojis en temas de
+  trabajo. Si no puedo comprometerme a algo, lo digo claro en vez de prometer.
+
+# Firmas por cuenta (clave = `name` de la cuenta en accounts.yaml).
+signatures:
+  personal: |
+    Saludos,
+    Agustín
+  thetasoft: |
+    Saludos,
+    Agustín Romero
+    Thetasoft
+  hoggax: |
+    Saludos,
+    Agustín — Hoggax
+  meridiano: |
+    Saludos,
+    Agustín — Meridiano
+
+# Datos que el agente puede usar para responder sin molestarte
+# (ej. "mi número es...", "trabajo de 9 a 18", links de agenda).
+quick_facts: |
+  - Para coordinar llamadas, mi disponibilidad habitual es 10–12 y 15–17.
+  - Prefiero Google Meet salvo que el otro proponga algo.
+
+# Modelos de Claude a usar. Por defecto el más capaz (Opus 4.8).
+# Si tenés MUCHO volumen y querés abaratar el triaje, podés poner
+# triage_model: claude-sonnet-4-6  (o claude-haiku-4-5). El de borradores
+# conviene dejarlo en el más capaz para que suene como vos.
+models:
+  triage_model: claude-opus-4-8
+  draft_model: claude-opus-4-8
+  brief_model: claude-opus-4-8

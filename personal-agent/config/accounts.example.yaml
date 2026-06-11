@@ -1,0 +1,75 @@
+# ---------------------------------------------------------------------------
+# Cuentas de correo y calendarios que el agente debe vigilar.
+#
+# Copiá este archivo a config/accounts.yaml y ajustalo.
+# IMPORTANTE: las contraseñas NO van acá. Se referencian por el nombre de una
+# variable de entorno (campo `password_env`), que vive en tu archivo .env.
+# ---------------------------------------------------------------------------
+
+accounts:
+  # --- Tu cuenta personal --------------------------------------------------
+  - name: personal                       # identificador interno (sin espacios)
+    label: "Personal (Gmail)"            # nombre lindo para los resúmenes
+    email: aducet@gmail.com
+    imap:
+      host: imap.gmail.com
+      port: 993
+      username: aducet@gmail.com
+      password_env: PERSONAL_IMAP_PASSWORD
+    smtp:                                # solo se usa si activás auto-envío
+      host: smtp.gmail.com
+      port: 587
+      username: aducet@gmail.com
+      password_env: PERSONAL_SMTP_PASSWORD
+    drafts_folder: "[Gmail]/Drafts"      # dónde dejar los borradores
+    calendar_ics_env: PERSONAL_CALENDAR_ICS
+
+  # --- Trabajo: Thetasoft (tu empresa) ------------------------------------
+  - name: thetasoft
+    label: "Thetasoft (mi empresa)"
+    email: gromero@thetasoft.cl
+    imap:
+      host: imap.gmail.com               # Workspace usa los mismos hosts de Gmail
+      port: 993
+      username: gromero@thetasoft.cl
+      password_env: THETASOFT_IMAP_PASSWORD
+    smtp:
+      host: smtp.gmail.com
+      port: 587
+      username: gromero@thetasoft.cl
+      password_env: THETASOFT_SMTP_PASSWORD
+    drafts_folder: "[Gmail]/Drafts"
+    calendar_ics_env: THETASOFT_CALENDAR_ICS
+
+  # --- Otros trabajos / proyectos -----------------------------------------
+  # Repetí el bloque para Hoggax, Meridiano y cada proyecto. Si un proveedor
+  # no es Google, cambiá host/port (ej. Outlook: outlook.office365.com:993).
+  - name: hoggax
+    label: "Hoggax"
+    email: tu-correo@hoggax.com
+    imap:
+      host: imap.gmail.com
+      port: 993
+      username: tu-correo@hoggax.com
+      password_env: HOGGAX_IMAP_PASSWORD
+    smtp:
+      host: smtp.gmail.com
+      port: 587
+      username: tu-correo@hoggax.com
+      password_env: HOGGAX_SMTP_PASSWORD
+    drafts_folder: "[Gmail]/Drafts"
+
+  - name: meridiano
+    label: "Meridiano"
+    email: tu-correo@meridiano.com
+    imap:
+      host: imap.gmail.com
+      port: 993
+      username: tu-correo@meridiano.com
+      password_env: MERIDIANO_IMAP_PASSWORD
+    smtp:
+      host: smtp.gmail.com
+      port: 587
+      username: tu-correo@meridiano.com
+      password_env: MERIDIANO_SMTP_PASSWORD
+    drafts_folder: "[Gmail]/Drafts"

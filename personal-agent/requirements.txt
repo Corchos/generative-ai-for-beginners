@@ -1,0 +1,14 @@
+# Núcleo IA
+anthropic>=0.49
+
+# Validación de configuración y de las salidas estructuradas del modelo
+pydantic>=2.5
+
+# Configuración en YAML y carga de .env
+PyYAML>=6.0
+python-dotenv>=1.0
+
+# Fechas y calendarios
+python-dateutil>=2.8
+icalendar>=5.0
+recurring-ical-events>=2.1

@@ -1,0 +1,20 @@
+# Secretos y configuración real (NUNCA subir)
+.env
+config/accounts.yaml
+config/rules.yaml
+config/profile.yaml
+
+# Estado local
+*.db
+agent_state.db
+
+# Resúmenes generados
+*.md
+!README.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
